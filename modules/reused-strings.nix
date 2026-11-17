@@ -7,7 +7,7 @@
   options = {
     wallpaper = lib.mkOption {
       type = lib.types.str;
-      default = "${pkgs.kdePackages.breeze}/share/wallpapers/Next/contents/images_dark/7680x2160.png";
+      default = "/home/solarfire/Pictures/Wallpapers/44.jpg";
       description = "Absolute path to an image.";
     };
 
