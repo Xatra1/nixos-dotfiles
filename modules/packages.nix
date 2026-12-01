@@ -77,6 +77,7 @@ in
     caddy
     comma
     docker
+    dolphin-emu
     equibop
     fastfetch
     ffmpeg_8-full

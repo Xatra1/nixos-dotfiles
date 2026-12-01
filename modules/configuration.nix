@@ -50,6 +50,7 @@
         "networkmanager"
         "wheel"
         "media"
+        "input"
       ];
     };
   };

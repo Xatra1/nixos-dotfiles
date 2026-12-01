@@ -9,7 +9,18 @@
     sonarr.enable = true;
     radarr.enable = true;
     xserver.videoDrivers = [ "nvidia" ];
-    udev.packages = [ pkgs.headsetcontrol ];
+
+    udev.packages = [
+      pkgs.headsetcontrol
+
+      (pkgs.writeTextFile {
+        name = "52-dolphin.rules";
+        destination = "/etc/udev/rules.d/52-dolphin.rules";
+        text = ''
+          SUBSYSTEM=="usb", ATTRS{idVendor}=="8087", ATTRS{idProduct}=="0026", TAG+="uaccess"
+        '';
+      })
+    ];
 
     pipewire = {
       enable = true;
