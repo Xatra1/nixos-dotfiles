@@ -75,6 +75,7 @@ in
     bat
     btop
     caddy
+    cemu
     comma
     docker
     dolphin-emu
