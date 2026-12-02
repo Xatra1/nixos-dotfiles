@@ -79,7 +79,7 @@
       editor = {
         tabWidth = 4;
         indent.replaceWithSpaces = true;
-        theme.name = "Dracula";
+        theme.name = "ayu Dark";
         brackets.automaticallyAddClosing = true;
 
         font = {
