@@ -4,9 +4,11 @@
   ...
 }:
 let
-  burn = fetchGit {
-    url = "https://codeberg.org/solarfire/burn";
+  burn = pkgs.fetchFromCodeberg {
+    owner = "solarfire";
+    repo = "burn";
     rev = "194fde56a86ba2e408593840d2382c4630a41b6e";
+    hash = "sha256-2yzIjzUZsjL74GKMj6wVayMXp//HrF+JdQ1QkKb3Tn8=";
   };
 
   command-time = pkgs.fetchFromGitHub {
