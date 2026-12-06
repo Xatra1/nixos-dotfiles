@@ -1,17 +1,11 @@
+{ pkgs, ... }:
 let
   clearVisionThemeLink = "https://raw.githubusercontent.com/ClearVision/ClearVision-v7/master/ClearVision-v7-BetterDiscord.theme.css";
+  json = pkgs.formats.json { };
 in
 {
   programs.equibop = {
     enable = true;
-
-    settings = {
-      minimizeToTray = true;
-      arRPC = true;
-      hardwareAcceleration = true;
-      staticTitle = true;
-      badgesOnlyForMentions = true;
-    };
 
     equicord.settings = {
       autoUpdate = true;
@@ -115,6 +109,25 @@ in
           removeFamilyCenterAboveDms = true;
         };
       };
+    };
+  };
+
+  # equibop performs an atomic write to a temp file to prevent settings
+  # corruption, but POSIX rename(2) doesn't follow symlinks. thus, the symlink
+  # gets clobbered and a future run of home-manager will error out if I don't
+  # force it to overwrite the file.
+  #
+  # home-manager also requires an explicit source to be defined, so I need to
+  # use this hack to do that too.
+  xdg.configFile."equibop/settings.json" = {
+    force = true;
+
+    source = json.generate "equibop-settings.json" {
+      minimizeToTray = true;
+      arRPC = true;
+      hardwareAcceleration = true;
+      staticTitle = true;
+      badgesOnlyForMentions = true;
     };
   };
 }
