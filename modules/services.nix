@@ -16,9 +16,7 @@
       (pkgs.writeTextFile {
         name = "52-dolphin.rules";
         destination = "/etc/udev/rules.d/52-dolphin.rules";
-        text = ''
-          SUBSYSTEM=="usb", ATTRS{idVendor}=="8087", ATTRS{idProduct}=="0026", TAG+="uaccess"
-        '';
+        text = "SUBSYSTEM==\"usb\", ATTRS{idVendor}==\"8087\", ATTRS{idProduct}==\"0026\", TAG+=\"uaccess\"";
       })
     ];
 
@@ -48,17 +46,9 @@
         root /var/www/data
       '';
 
-      virtualHosts."jellyfin.solarfire164.xyz".extraConfig = ''
-        reverse_proxy :8096
-      '';
-
-      virtualHosts."sonarr.solarfire164.xyz".extraConfig = ''
-        reverse_proxy :8989
-      '';
-
-      virtualHosts."radarr.solarfire164.xyz".extraConfig = ''
-        reverse_proxy :7878
-      '';
+      virtualHosts."jellyfin.solarfire164.xyz".extraConfig = "reverse_proxy :8096";
+      virtualHosts."sonarr.solarfire164.xyz".extraConfig = "reverse_proxy :8989";
+      virtualHosts."radarr.solarfire164.xyz".extraConfig = "reverse_proxy :7878";
     };
 
     nix-serve = {
@@ -100,42 +90,36 @@
     "solarfire"
   ];
 
-  users.users = {
-    "jellyfin".extraGroups = [
-      "video"
-      "render"
+  users.users."jellyfin".extraGroups = [
+    "video"
+    "render"
+  ];
+
+  networking.firewall = {
+    allowedUDPPorts = [ 26000 ];
+
+    allowedTCPPorts = [
+      80
+      443
+      8080
+      25565
     ];
   };
 
-  networking.firewall.allowedTCPPorts = [
-    80
-    443
-    8080
-    25565
-  ];
+  virtualisation = {
+    docker.rootless = {
+      enable = true;
+      setSocketVariable = true;
+    };
 
-  networking.firewall.allowedUDPPorts = [
-    26000
-  ];
+    oci-containers = {
+      backend = "docker";
 
-  virtualisation.docker.rootless = {
-    enable = true;
-    setSocketVariable = true;
-  };
-
-  virtualisation.oci-containers = {
-    backend = "docker";
-
-    containers."iSponsorBlockTV" = {
-      image = "ghcr.io/dmunozv04/isponsorblocktv";
-
-      volumes = [
-        "/home/solarfire/Documents/Docker/iSponsorBlockTV:/app/data"
-      ];
-
-      extraOptions = [
-        "--network=host"
-      ];
+      containers."iSponsorBlockTV" = {
+        image = "ghcr.io/dmunozv04/isponsorblocktv";
+        volumes = [ "/home/solarfire/Documents/Docker/iSponsorBlockTV:/app/data" ];
+        extraOptions = [ "--network=host" ];
+      };
     };
   };
 }

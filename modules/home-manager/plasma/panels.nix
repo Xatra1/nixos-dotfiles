@@ -12,13 +12,8 @@
       screen = 0;
 
       widgets = [
-        {
-          name = "org.kde.plasma.pager";
-        }
-
-        {
-          name = "org.kde.plasma.panelspacer";
-        }
+        { name = "org.kde.plasma.pager"; }
+        { name = "org.kde.plasma.panelspacer"; }
 
         {
           digitalClock = {
@@ -31,21 +26,17 @@
           };
         }
 
-        {
-          name = "org.kde.plasma.panelspacer";
-        }
+        { name = "org.kde.plasma.panelspacer"; }
 
         {
-          systemTray = {
-            items.hidden = [
-              "org.kde.plasma.battery"
-              "org.kde.plasma.clipboard"
-              "org.kde.plasma.brightness"
-              "org.kde.plasma.mediacontroller"
-              "org.kde.plasma.devicenotifier"
-              "org.kde.merkuro.contact.applet"
-            ];
-          };
+          systemTray.items.hidden = [
+            "org.kde.plasma.battery"
+            "org.kde.plasma.clipboard"
+            "org.kde.plasma.brightness"
+            "org.kde.plasma.mediacontroller"
+            "org.kde.plasma.devicenotifier"
+            "org.kde.merkuro.contact.applet"
+          ];
         }
       ];
     }
@@ -62,6 +53,7 @@
         {
           systemMonitor = {
             displayStyle = "org.kde.ksysguard.horizontalbars";
+
             sensors = [
               {
                 name = "cpu/all/usage";
@@ -93,6 +85,7 @@
         {
           systemMonitor = {
             displayStyle = "org.kde.ksysguard.textonly";
+
             sensors = [
               {
                 name = "cpu/all/averageTemperature";
@@ -109,9 +102,7 @@
           };
         }
 
-        {
-          name = "org.kde.plasma.panelspacer";
-        }
+        { name = "org.kde.plasma.panelspacer"; }
 
         {
           digitalClock = {
@@ -124,9 +115,7 @@
           };
         }
 
-        {
-          name = "org.kde.plasma.panelspacer";
-        }
+        { name = "org.kde.plasma.panelspacer"; }
 
         {
           systemTray.items.hidden = [
@@ -153,11 +142,9 @@
         {
           name = "org.kde.plasma.kickoff";
 
-          config = {
-            General = {
-              icon = "nix";
-              highlightNewlyInstalledApps = false;
-            };
+          config.General = {
+            icon = "nix";
+            highlightNewlyInstalledApps = false;
           };
         }
 

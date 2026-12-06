@@ -34,10 +34,12 @@ in
   programs.kitty = {
     enable = true;
 
-    font.name = "Miracode Nerdfont";
-    font.size = 10;
-
     shellIntegration.mode = "no-title no-cursor";
+
+    font = {
+      name = "Miracode Nerdfont";
+      size = 10;
+    };
 
     settings = {
       font_features = "MiracodeNF -liga";
