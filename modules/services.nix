@@ -70,12 +70,16 @@
       settings = {
         soulseek.listen_port = 25565;
 
-        shares.directories = [
-          "/media/Downloads"
-          "/media/Movies"
-          "/media/Shows"
-          "/media/Music"
-        ];
+        shares = {
+          cache.retention = 1440;
+
+          directories = [
+            "/media/Downloads"
+            "/media/Movies"
+            "/media/Shows"
+            "/media/Music"
+          ];
+        };
       };
     };
   };
