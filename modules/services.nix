@@ -68,7 +68,16 @@
       environmentFile = "/home/solarfire/.config/slskd/env";
 
       settings = {
-        soulseek.listen_port = 25565;
+        soulseek = {
+          listen_port = 25565;
+
+          description = ''
+            This account is not monitored, so please contact me on Discord: @xatra. (period included)
+            I only download songs that I like, so most (if not all) of the albums in my collection will be incomplete. My share is mostly FLAC, unless I could only source an MP3 for that track.
+            All shows and movies have been transcoded into HEVC (H265) using NVENC's default quality profile. All non-English subtitles are removed. If the only audio track is Japanese, English subtitles are hardsubbed. Jellyfin metadata and images are included alongside the video files.
+            Please let me know if there is an inconsistency or issue with any of the files in my share.
+          '';
+        };
 
         shares = {
           cache.retention = 1440;
