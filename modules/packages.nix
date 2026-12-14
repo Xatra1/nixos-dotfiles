@@ -154,7 +154,16 @@ in
     # keep-sorted end
   ];
 
-  security.polkit.enablePkexecWrapper = true; # needed for gparted to run
+  security = {
+    polkit.enablePkexecWrapper = true; # needed for gparted to run
+
+    wrappers.btop = {
+      source = "${pkgs.btop}/bin/btop";
+      capabilities = "cap_perfmon+ep";
+      owner = "root";
+      group = "root";
+    };
+  };
 
   systemd.tmpfiles.rules = [
     "Z /sys/class/powercap/intel-rapl:0/energy_uj 0444 root root - -"

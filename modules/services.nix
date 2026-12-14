@@ -8,7 +8,7 @@
     openssh.enable = true;
     sonarr.enable = true;
     radarr.enable = true;
-    xserver.videoDrivers = [ "nvidia" ];
+    xserver.videoDrivers = [ "modesetting" ];
 
     udev.packages = [
       pkgs.headsetcontrol

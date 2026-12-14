@@ -19,7 +19,7 @@
 
         default = [
           "Intel Graphics UHD 750"
-          "NVIDIA GeForce RTX 3050"
+          "Intel Arc B570"
         ];
 
         description = "List of custom names for each GPU.";

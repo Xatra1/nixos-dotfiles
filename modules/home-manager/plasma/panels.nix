@@ -62,12 +62,6 @@
               }
 
               {
-                name = "gpu/gpu0/usage";
-                color = "0,255,0";
-                label = "GPU Usage";
-              }
-
-              {
                 name = "memory/physical/used";
                 color = "255,0,0";
                 label = "RAM Usage";
@@ -95,7 +89,7 @@
 
               {
                 name = "gpu/gpu0/temperature";
-                color = "0,255,0";
+                color = "0,170,255";
                 label = builtins.elemAt config.hardwareInfo.gpuNames 1;
               }
             ];
