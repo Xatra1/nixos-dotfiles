@@ -7,11 +7,11 @@ let
 in
 {
   xdg.configFile = {
-    "autostart/equibop.desktop".text = ''
+    "autostart/sunbird.desktop".text = ''
       [Desktop Entry]
       Type=Application
-      Name=Equibop
-      Exec=${pkgs.equibop}/bin/equibop --enable-smooth-scrolling --enable-blink-features=MiddleClickAutoscroll --enable-gpu-rasterization --enable-features=VaapiVideoDecodeLinuxGL --start-minimized
+      Name=Sunbird
+      Exec=${pkgs.steam-run}/bin/steam-run /home/solarfire/.local/share/sunbird/sunbird --start-minimized %U
     '';
 
     "autostart/headset-battery-indicator.desktop".text = ''

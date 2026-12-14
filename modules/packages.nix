@@ -47,17 +47,6 @@ let
     '';
   };
 
-  equibop = pkgs.symlinkJoin {
-    name = "equibop";
-    paths = [ pkgs.equibop ];
-    buildInputs = [ pkgs.makeWrapper ];
-
-    postBuild = ''
-      wrapProgram $out/bin/equibop \
-        --add-flags "${lib.concatStringsSep " " electronArgs}"
-    '';
-  };
-
   btop = pkgs.btop.override {
     config.cudaSupport = true;
     config.rocmSupport = false; # needs to be explicitly disabled if cuda support is enabled?
@@ -79,7 +68,6 @@ in
     comma
     docker
     dolphin-emu
-    equibop
     fastfetch
     ffmpeg_8-full
     flatpak
@@ -135,6 +123,7 @@ in
     sonarr
     spotify
     steam
+    steam-run
     tailscale
     typescript-language-server
     ventoy

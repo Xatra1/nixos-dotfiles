@@ -157,7 +157,7 @@
               "preferred://filemanager"
               "applications:kitty.desktop"
               "applications:org.prismlauncher.PrismLauncher.desktop"
-              "applications:equibop.desktop"
+              "applications:sunbird.desktop"
               "applications:spotify.desktop"
               "applications:steam.desktop"
               "applications:systemsettings.desktop"
