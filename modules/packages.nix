@@ -106,6 +106,7 @@ in
     nix-serve-ng
     nixfmt
     nodejs-slim
+    nvtop
     obs-studio
     openrgb-with-all-plugins
     p7zip
