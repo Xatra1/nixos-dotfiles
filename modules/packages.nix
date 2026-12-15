@@ -91,7 +91,6 @@ in
     kdePackages.kruler
     kdePackages.markdownpart
     kdePackages.plasma-login-manager
-    kdiskmark
     keep-sorted
     kitty
     krita
