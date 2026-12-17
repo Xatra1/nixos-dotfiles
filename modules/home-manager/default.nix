@@ -8,6 +8,7 @@
     ./kitty.nix
     ./mpv.nix
     ./retroarch.nix
+    ./spicetify.nix
     ./ssh.nix
     ./xdg-base-dir.nix
     ./zsh.nix

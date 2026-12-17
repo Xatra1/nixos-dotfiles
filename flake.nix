@@ -7,6 +7,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+
     laminix = {
       url = "github:jackboykin/laminix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -29,6 +31,7 @@
       self,
       nixpkgs,
       home-manager,
+      spicetify-nix,
       plasma-manager,
       nix-index-database,
       laminix,
@@ -48,10 +51,12 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.users.solarfire = import modules/home-manager;
+            home-manager.extraSpecialArgs = { inherit spicetify-nix; };
 
             home-manager.sharedModules = [
               plasma-manager.homeModules.plasma-manager
               nix-index-database.homeModules.default
+              spicetify-nix.homeManagerModules.default
             ];
           }
         ];

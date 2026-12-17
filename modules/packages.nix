@@ -4,13 +4,6 @@
   ...
 }:
 let
-  electronArgs = [
-    "--enable-smooth-scrolling"
-    "--enable-blink-features=MiddleClickAutoscroll"
-    "--enable-gpu-rasterization"
-    "--enable-features=VaapiVideoDecodeLinuxGL"
-  ];
-
   headset-battery-indicator = pkgs.callPackage (pkgs.fetchurl {
     url = "https://codeberg.org/solarfire/nix-derivations/raw/branch/master/headset-battery-indicator/package.nix";
     hash = "sha256-z8zGKBhr8czdDvuXwWteKrdDrehcBXM5Sleu8g3XWAg=";
@@ -35,17 +28,6 @@ let
     url = "https://codeberg.org/solarfire/nix-derivations/raw/branch/master/miracode/package.nix";
     hash = "sha256-WU+Vn9zP3zQpgJwPZEfwTazSDoB5Fp7HIqXtjmnfO4I=";
   }) { };
-
-  spotify = pkgs.symlinkJoin {
-    name = "spotify";
-    paths = [ pkgs.spotify ];
-    buildInputs = [ pkgs.makeWrapper ];
-
-    postBuild = ''
-      wrapProgram $out/bin/spotify \
-        --add-flags "${lib.concatStringsSep " " electronArgs}"
-    '';
-  };
 
   btop = pkgs.btop.override {
     config.cudaSupport = true;
@@ -121,7 +103,6 @@ in
     slskd
     sof-firmware
     sonarr
-    spotify
     steam
     steam-run
     tailscale
