@@ -7,7 +7,7 @@ let
 
   ioquake3 = pkgs.callPackage (pkgs.fetchurl {
     url = "https://codeberg.org/solarfire/nix-derivations/raw/branch/master/ioquake3/package.nix";
-    hash = "sha256-CAs+HIteMMYlZmCsoowzTdm3fv2PA/GfKgPFlxcHdcI=";
+    hash = "sha256-VY9egVyKXHXl7Nueh5ab1yw/2RPE/u/su4UfPQSi1Oc=";
   }) { };
 
   ironwail = pkgs.callPackage (pkgs.fetchurl {
