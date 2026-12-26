@@ -44,7 +44,7 @@ in
     settings = {
       font_features = "MiracodeNF -liga";
 
-      background_opacity = 0.7;
+      background_opacity = 0.9;
       background_blur = 1;
 
       scrollback_lines = 5000;
