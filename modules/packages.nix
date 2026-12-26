@@ -103,6 +103,7 @@ in
     steam-run
     tailscale
     typescript-language-server
+    unrar
     ventoy
     vscode-langservers-extracted
     wget
