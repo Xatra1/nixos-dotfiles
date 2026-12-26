@@ -24,11 +24,6 @@ let
     url = "https://codeberg.org/solarfire/nix-derivations/raw/branch/master/miracode/package.nix";
     hash = "sha256-WU+Vn9zP3zQpgJwPZEfwTazSDoB5Fp7HIqXtjmnfO4I=";
   }) { };
-
-  btop = pkgs.btop.override {
-    config.cudaSupport = true;
-    config.rocmSupport = false; # needs to be explicitly disabled if cuda support is enabled?
-  };
 in
 {
   nixpkgs.config = {
