@@ -7,6 +7,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    lazyvim = {
+      url = "github:pfassina/lazyvim-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,6 +39,7 @@
       self,
       nixpkgs,
       home-manager,
+      lazyvim,
       spicetify-nix,
       plasma-manager,
       nix-index-database,
@@ -60,6 +66,7 @@
               plasma-manager.homeModules.plasma-manager
               nix-index-database.homeModules.default
               spicetify-nix.homeManagerModules.default
+              lazyvim.homeManagerModules.default
             ];
           }
         ];

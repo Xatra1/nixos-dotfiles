@@ -6,6 +6,7 @@
     ./git.nix
     ./hyfetch.nix
     ./kitty.nix
+    ./lazyvim.nix
     ./mpv.nix
     ./retroarch.nix
     ./spicetify.nix
