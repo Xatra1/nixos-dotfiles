@@ -86,7 +86,6 @@ in
     prismlauncher
     protontricks
     protonup-qt
-    puddletag
     qbittorrent
     radarr
     retroarch
